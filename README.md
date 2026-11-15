@@ -49,12 +49,24 @@ Config is stored in `Plugins\config\BetterMap.ini` and is generated on first lau
 
 ## Building from Source
 
-Requires Visual Studio 2022 (C++20) and the following sibling checkouts alongside this repo:
+Requires Visual Studio 2022 (C++20).
 
-- [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK) (plugin API headers)
-- A local `StarRupture-Game-SDK` checkout (Dumper-7 generated UE5 SDK headers, Client + Server)
+Put the plugin next to `StarRupture-Plugin-SDK` and clone both with `--recursive`, so the game SDK submodules come along:
 
-Clone the repo, open `StarRupture-Plugin-BetterMap.sln`, and build the `Client Release|x64` configuration. The output DLL is placed in `build\Client Release\Plugins\`.
+```
+git clone --recursive https://github.com/AlienXAXS/StarRupture-Plugin-SDK.git
+git clone --recursive https://github.com/AlienXAXS/StarRupture-Plugin-BetterMap.git
+```
+
+```
+<parent folder>/
+├── StarRupture-Plugin-SDK/
+└── StarRupture-Plugin-BetterMap/
+```
+
+The game SDK comes from this plugin's own `StarRupture SDK` submodule when it has one, otherwise from the Plugin SDK's. To build against other folders, pass `/p:PluginSDKInclude=...` and `/p:GameSDKRoot=...` to msbuild.
+
+Then open `StarRupture-Plugin-BetterMap.sln`, and build the `Client Release|x64` configuration. The output DLL is placed in `build\Client Release\Plugins\`.
 
 See [PluginDevelopment.md](PluginDevelopment.md) for the full plugin API reference, hook list, config system, and pattern scanner.
 
