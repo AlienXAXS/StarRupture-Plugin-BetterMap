@@ -206,6 +206,7 @@ jobs:
           $assets | ForEach-Object { Write-Host "  $_" }
 
           gh release create $tag @assets `
+            --target ${{ github.sha }} `
             --title "BetterMap Plugin $tag" `
             --generate-notes
 
